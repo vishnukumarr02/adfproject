@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adfdevdemovk"
+		},
+		"LS_ADLSCSV1_accountKey": {
+			"value": ""
+		},
+		"LS_ADLSCSV_EVENTTRIGGER_accountKey": {
+			"value": ""
+		},
+		"LS_ADLSPARQUET_accountKey": {
+			"value": ""
+		},
+		"LS_ADLSPARQUET_EVENTTRIGGER_accountKey": {
+			"value": ""
+		},
+		"LS_ADLSCSV1_properties_typeProperties_url": {
+			"value": "https://adlsdevsrcvishnu.dfs.core.windows.net/"
+		},
+		"LS_ADLSCSV_EVENTTRIGGER_properties_typeProperties_url": {
+			"value": "https://adlsdevsrcvishnu.dfs.core.windows.net/"
+		},
+		"LS_ADLSPARQUET_properties_typeProperties_url": {
+			"value": "https://adlsdevsnkvishnu.dfs.core.windows.net/"
+		},
+		"LS_ADLSPARQUET_EVENTTRIGGER_properties_typeProperties_url": {
+			"value": "https://adlsdevsnkvishnu.dfs.core.windows.net/"
+		},
+		"EVENT_TRIGGER1_properties_typeProperties_scope": {
+			"value": "/subscriptions/124bb500-b19f-46a2-8d01-c0be08124432/resourceGroups/rgdevvishnu/providers/Microsoft.Storage/storageAccounts/adlsdevsrcvishnu"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}

@@ -1,0 +1,105 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adfdevdemovk"
+		},
+		"LS_ADLSCSV1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLSCSV1'"
+		},
+		"LS_ADLSCSV_EVENTTRIGGER_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLSCSV_EVENTTRIGGER'"
+		},
+		"LS_ADLSPARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLSPARQUET'"
+		},
+		"LS_ADLSPARQUET_EVENTTRIGGER_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLSPARQUET_EVENTTRIGGER'"
+		},
+		"LS_ADLSCSV1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsrcvishnu.dfs.core.windows.net/"
+		},
+		"LS_ADLSCSV_EVENTTRIGGER_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsrcvishnu.dfs.core.windows.net/"
+		},
+		"LS_ADLSPARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsnkvishnu.dfs.core.windows.net/"
+		},
+		"LS_ADLSPARQUET_EVENTTRIGGER_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsnkvishnu.dfs.core.windows.net/"
+		},
+		"EVENT_TRIGGER1_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/124bb500-b19f-46a2-8d01-c0be08124432/resourceGroups/rgdevvishnu/providers/Microsoft.Storage/storageAccounts/adlsdevsrcvishnu"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adfdevdemovk_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_ADLSCSV1_accountKey": {
+						"value": "[parameters('LS_ADLSCSV1_accountKey')]"
+					},
+					"LS_ADLSCSV_EVENTTRIGGER_accountKey": {
+						"value": "[parameters('LS_ADLSCSV_EVENTTRIGGER_accountKey')]"
+					},
+					"LS_ADLSPARQUET_accountKey": {
+						"value": "[parameters('LS_ADLSPARQUET_accountKey')]"
+					},
+					"LS_ADLSPARQUET_EVENTTRIGGER_accountKey": {
+						"value": "[parameters('LS_ADLSPARQUET_EVENTTRIGGER_accountKey')]"
+					},
+					"LS_ADLSCSV1_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLSCSV1_properties_typeProperties_url')]"
+					},
+					"LS_ADLSCSV_EVENTTRIGGER_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLSCSV_EVENTTRIGGER_properties_typeProperties_url')]"
+					},
+					"LS_ADLSPARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLSPARQUET_properties_typeProperties_url')]"
+					},
+					"LS_ADLSPARQUET_EVENTTRIGGER_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLSPARQUET_EVENTTRIGGER_properties_typeProperties_url')]"
+					},
+					"EVENT_TRIGGER1_properties_typeProperties_scope": {
+						"value": "[parameters('EVENT_TRIGGER1_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
