@@ -1,0 +1,24 @@
+{
+	"name": "EVENT_TRIGGER1",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "PL_EVENTTRIGGER",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/inputcsvfiles/blobs/",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/124bb500-b19f-46a2-8d01-c0be08124432/resourceGroups/rgdevvishnu/providers/Microsoft.Storage/storageAccounts/adlsdevsrcvishnu",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}

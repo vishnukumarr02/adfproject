@@ -1,0 +1,16 @@
+{
+	"name": "adfdevdemovk",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1997c7f7-b3c3-449d-8adb-d9ca4f81086c",
+		"tenantId": "00b75c13-9daf-425c-9cc4-d9e6c6f2a8eb"
+	}
+}
